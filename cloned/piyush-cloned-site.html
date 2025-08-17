@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Piyush Garg — Clone</title>
+    <link rel="preconnect" href="https://i.ytimg.com" />
+    <style>
+      :root {
+        --bg: #0f172a;
+        --bg-soft: #111827;
+        --card: #0b1222;
+        --muted: #1f2937;
+        --text: #e5e7eb;
+        --text-dim: #9ca3af;
+        --primary: #08a3e8;
+        --ring: rgba(56, 189, 248, 0.45);
+        --border: #1f2937;
+        --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.6 ui-sans-serif, system-ui, -apple-system,
+          BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+          "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+          "Noto Color Emoji";
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .grid {
+        display: grid;
+        gap: 24px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(180deg, #22d3ee, #0284c7);
+        color: #001018;
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-weight: 700;
+        transition: 0.2s transform, 0.2s box-shadow;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px rgba(34, 211, 238, 0.25);
+      }
+      .btn.secondary {
+        background: #111827;
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        padding: 6px 10px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: linear-gradient(
+          180deg,
+          rgba(15, 23, 42, 0.9),
+          rgba(15, 23, 42, 0.6) 60%,
+          rgba(15, 23, 42, 0)
+        );
+        backdrop-filter: saturate(120%) blur(8px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand img {
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+      }
+      .brand strong {
+        font-weight: 800;
+        letter-spacing: 0.2px;
+      }
+      .links {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .links a {
+        padding: 8px 10px;
+        border-radius: 10px;
+        color: var(--text-dim);
+      }
+      .links a.active,
+      .links a:hover {
+        color: #a5f3fc;
+        background: rgba(8, 163, 232, 0.08);
+      }
+      .menu-btn {
+        display: none;
+      }
+      .hero {
+        padding: 48px 0;
+      }
+      .hero-wrap {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 28px;
+        align-items: center;
+      }
+      .kicker {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+      .kicker .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #22d3ee;
+        box-shadow: 0 0 0 6px rgba(34, 211, 238, 0.12);
+      }
+      .hero h1 {
+        font-size: 40px;
+        line-height: 1.2;
+        margin: 4px 0 10px;
+        font-weight: 900;
+        letter-spacing: 0.2px;
+      }
+      .hero p {
+        color: var(--text-dim);
+        max-width: 60ch;
+      }
+      .hero-cta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .card {
+        background: linear-gradient(180deg, #0e1629, #0b1222);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+      }
+      .card.pad {
+        padding: 18px;
+      }
+      .socials {
+        display: flex;
+        gap: 10px;
+      }
+      .icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: #0c1528;
+        color: #a3a3a3;
+      }
+      .icon:hover {
+        color: #67e8f9;
+        border-color: #124b6a;
+      }
+      .section {
+        padding: 28px 0;
+      }
+      .section h2 {
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 12px;
+      }
+      .section .lead {
+        color: var(--text-dim);
+      }
+      .video-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .video {
+        display: block;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        background: #0a1222;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .video:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px rgba(8, 163, 232, 0.08);
+      }
+      .video img {
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+      }
+      .video .meta {
+        padding: 12px 14px;
+      }
+      .video .meta h3 {
+        font-size: 16px;
+        font-weight: 800;
+        margin: 2px 0;
+      }
+      .video .meta small {
+        color: var(--text-dim);
+      }
+      .list {
+        display: grid;
+        gap: 2px;
+      }
+      .list a {
+        display: block;
+        padding: 14px 0;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      }
+      .list a:last-child {
+        border-bottom: 0;
+      }
+      .list h4 {
+        font-size: 15px;
+        margin: 0 0 6px;
+        font-weight: 800;
+        color: #e2e8f0;
+        transition: color 0.2s;
+      }
+      .list p {
+        margin: 0;
+        color: var(--text-dim);
+        font-size: 14px;
+      }
+      .list a:hover h4 {
+        color: #60a5fa;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 28px;
+      }
+      .footer {
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 30px 0;
+        margin-top: 40px;
+      }
+      .footer .row {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        justify-content: center;
+      }
+      .footer .row img {
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+      }
+      .footer .links {
+        gap: 18px;
+      }
+      .hl {
+        display: inline-grid;
+        grid-auto-flow: column;
+        gap: 10px;
+        align-items: center;
+      }
+      .hl strong {
+        font-weight: 800;
+      }
+      .stat {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        color: #a5b4fc;
+        font-weight: 700;
+      }
+      .muted {
+        color: var(--text-dim);
+      }
+      @media (max-width: 1024px) {
+        .hero-wrap {
+          grid-template-columns: 1fr;
+        }
+        .split {
+          grid-template-columns: 1fr;
+        }
+        .video-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        .links {
+          display: none;
+        }
+        .menu-btn {
+          display: inline-flex;
+        }
+        .video-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .dialog {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        display: none;
+        place-items: center;
+        padding: 20px;
+      }
+      .dialog.open {
+        display: grid;
+      }
+      .sheet {
+        width: min(560px, 92vw);
+        background: linear-gradient(180deg, #0f172a, #0b1222);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 18px;
+      }
+      .sheet h3 {
+        margin: 6px 0 10px;
+        font-size: 18px;
+        font-weight: 800;
+      }
+      .sheet .links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .focus-ring:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="#top"
+          ><img
+            src="https://piyushgarg.dev/images/avatar.png"
+            alt="Avatar"
+          /><strong>Piyush Garg</strong></a
+        >
+        <nav class="links" aria-label="Primary">
+          <a href="#home" class="active">Home</a>
+          <a href="#videos">Videos</a>
+          <a href="#courses">Courses</a>
+          <a href="#gears">Gears</a>
+          <a href="#guestbook">Guest Book</a>
+        </nav>
+        <button class="menu-btn icon" aria-label="Menu" id="openMenu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="home" class="container">
+      <section class="hero">
+        <div class="hero-wrap">
+          <div>
+            <div class="kicker">
+              <span class="dot"></span
+              ><span class="badge">Full-stack • Content Creator</span>
+            </div>
+            <h1>Helping devs build products and careers</h1>
+            <p>
+              I make videos, courses and open-source tools about web dev, system
+              design and the creator economy.
+            </p>
+            <div class="hero-cta">
+              <a
+                href="https://discord.gg/"
+                target="_blank"
+                class="btn focus-ring"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M20.317 4.369A19.791 19.791 0 0 0 16.558 3l-.19.395c2.248.547 3.297 1.334 3.297 1.334-1.393-.74-2.76-1.152-4.09-1.3A17.687 17.687 0 0 0 12 3c-1.1 0-2.2.086-3.275.26-1.33.148-2.697.56-4.09 1.3 0 0 1.05-.787 3.296-1.334L7.74 3a19.787 19.787 0 0 0-3.76 1.37C1.66 7.31 1 10.16 1 13.07c0 0 1.2 2.06 4.36 2.16 0 0 .53-.64.96-1.19-1.83-.55-2.52-1.7-2.52-1.7s.16.11.45.27c.02 0 .03.02.05.03.04.02.07.04.11.06.31.18.62.32.9.44.5.21 1.1.42 1.8.58.92.2 2 .27 3.2.27s2.28-.07 3.2-.27c.7-.16 1.3-.37 1.8-.58.34-.14.72-.33 1.12-.57 0 0-.7 1.14-2.55 1.69.43.55.95 1.21.95 1.21 3.16-.1 4.36-2.16 4.36-2.16 0-2.91-.66-5.76-2.92-8.7Z"
+                  /></svg
+                >Join Discord</a
+              >
+              <a href="#videos" class="btn secondary focus-ring"
+                >Browse Videos</a
+              >
+              <span class="stat">288K subscribers • 449 videos</span>
+            </div>
+          </div>
+          <aside class="card pad">
+            <div
+              class="grid"
+              style="grid-template-columns: 64px 1fr; align-items: center"
+            >
+              <img
+                src="https://piyushgarg.dev/images/avatar.png"
+                alt="Piyush"
+              />
+              <div>
+                <div class="hl">
+                  <strong>@piyushgarg_dev</strong
+                  ><span class="badge">India</span>
+                </div>
+                <div class="muted">Engineer • Educator • Builder</div>
+              </div>
+            </div>
+            <div style="height: 12px"></div>
+            <div class="socials">
+              <a
+                class="icon"
+                href="https://youtube.com/@PiyushGarg"
+                target="_blank"
+                aria-label="YouTube"
+                ><svg
+                  viewBox="0 0 1024 1024"
+                  width="18"
+                  height="18"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M1007 311c-12-46-48-82-94-94-83-23-401-23-401-23s-318 0-401 23a128 128 0 0 0-94 94c-23 83-23 255-23 255s0 172 23 255c12 46 48 82 94 94 83 23 401 23 401 23s318 0 401-23a128 128 0 0 0 94-94c23-83 23-255 23-255s0-172-23-255zm-584 413V387l269 169-269 168z"
+                  /></svg
+              ></a>
+              <a
+                class="icon"
+                href="https://github.com/piyushgarg-dev"
+                target="_blank"
+                aria-label="GitHub"
+                ><svg
+                  viewBox="0 0 1024 1024"
+                  width="18"
+                  height="18"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M511.6 76.3C264.3 76.2 64 276.4 64 523.5 64 718.9 189.3 885 363.8 946c23.5 5.9 19.9-10.8 19.9-22.2v-77.5c-135.7 15.9-141.2-73.9-150.3-88.9C215 726 171.5 718 184.5 703c30.9-15.9 62.4 4 98.9 57.9 26.4 39.1 77.9 32.5 104 26 5.7-23.5 17.9-44.5 34.7-60.8-140.6-25.2-199.2-111-199.2-213 0-49.5 16.3-95 48.3-131.7-20.4-60.5 1.9-112.3 4.9-120 58.1-5.2 118.5 41.6 123.2 45.3 33-8.9 70.7-13.6 112.9-13.6 42.4 0 80.2 4.9 113.5 13.9 11.3-8.6 67.3-48.8 121.3-43.9 2.9 7.7 24.7 58.3 5.5 118 32.4 36.8 48.9 82.7 48.9 132.3 0 102.2-59 188.1-200 212.9a127.5 127.5 0 0 1 38.1 91v112.5c.8 9 0 17.9 15 17.9 177.1-59.7 304.6-227 304.6-424.1 0-247.2-200.4-447.3-447.5-447.3z"
+                  /></svg
+              ></a>
+              <a
+                class="icon"
+                href="https://x.com/piyushgarg_dev"
+                target="_blank"
+                aria-label="X"
+                ><svg
+                  viewBox="0 0 1024 1024"
+                  width="18"
+                  height="18"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M928 254.3c-30.6 13.2-63.9 22.7-98.2 26.4a170.1 170.1 0 0 0 75-94A336.6 336.6 0 0 1 796.6 228 169 169 0 0 0 702 192c-93.8 0-169.8 76.1-169.8 169.9 0 13.3 1.5 26.3 4.4 38.7-141.1-7.1-266.3-74.7-350.1-177.4a169.6 169.6 0 0 0-23 85.5c0 59 30 111 75.5 141.5-27.8-.9-54-8.5-76.8-21.2v2.1c0 82.4 58.6 151.1 136.2 166.8a170.5 170.5 0 0 1-76.6 2.9c21.6 67.3 84.4 116.3 158.6 117.7A340 340 0 0 1 96 742.2a479 479 0 0 0 259.3 76c311.2 0 481.2-257.8 481.2-481.2l-.6-21.9A345 345 0 0 0 928 254.3z"
+                  /></svg
+              ></a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="videos" class="section">
+        <div class="split">
+          <div>
+            <h2>Latest Youtube Videos</h2>
+            <p class="lead">288K subscribers • 449 videos</p>
+            <div class="video-grid" id="videoGrid">
+              <a
+                class="video"
+                href="https://www.youtube.com/watch?v=wVeUtLREe1Y"
+                target="_blank"
+              >
+                <img
+                  alt="Microservices vs Monolithic"
+                  src="https://i.ytimg.com/vi/wVeUtLREe1Y/hqdefault.jpg"
+                />
+                <div class="meta">
+                  <h3>
+                    Microservices vs Monolithic Architecture - Drive with me
+                  </h3>
+                  <small>10 Aug 2025</small>
+                  <p class="muted">
+                    Hey everyone, In this video, we are going to talk about
+                    Microservice and Monolithic Architecture in System design.
+                  </p>
+                </div>
+              </a>
+              <a
+                class="video"
+                href="https://www.youtube.com/watch?v=IC5Y1EE-aj4"
+                target="_blank"
+              >
+                <img
+                  alt="Consistent Hashing"
+                  src="https://i.ytimg.com/vi/IC5Y1EE-aj4/hqdefault.jpg"
+                />
+                <div class="meta">
+                  <h3>Consistent Hashing - System Design</h3>
+                  <small>09 Aug 2025</small>
+                  <p class="muted">
+                    We discuss and understand the concept of Consistent Hashing
+                    in System Design.
+                  </p>
+                </div>
+              </a>
+              <a
+                class="video"
+                href="https://www.youtube.com/playlist?list=PL"
+                target="_blank"
+              >
+                <img
+                  alt="System Design Playlist"
+                  src="https://i.ytimg.com/vi/lFeYU31TnQ8/hqdefault.jpg"
+                />
+                <div class="meta">
+                  <h3>System Design</h3>
+                  <small>09 Aug 2025</small>
+                  <p class="muted">
+                    The ultimate System Design playlist: core components,
+                    patterns and trade-offs.
+                  </p>
+                </div>
+              </a>
+            </div>
+          </div>
+          <aside class="card pad" id="gears">
+            <h2>Gears</h2>
+            <div class="list">
+              <a href="https://amzn.to/46YWMUE" target="_blank">
+                <h4>14 Inch M3 Max MacBook Pro</h4>
+                <p>
+                  My main machine for development for 6+ months. Beastly
+                  performance.
+                </p>
+              </a>
+              <a href="https://amzn.to/46ZcPSa" target="_blank">
+                <h4>Logitech MX Mechanical</h4>
+                <p>Clicky, compact. Paired with MX Master 3.</p>
+              </a>
+              <a href="https://amzn.to/3AEycfL" target="_blank">
+                <h4>Logitech MX Master 3S</h4>
+                <p>Great scroll wheel and thumb buttons.</p>
+              </a>
+              <a href="https://amzn.to/4dCmqkD" target="_blank">
+                <h4>BenQ 4K Monitor</h4>
+                <p>Primary coding display. Crisp 4K.</p>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="courses" class="section">
+        <div class="card pad">
+          <div
+            class="grid"
+            style="
+              grid-template-columns: 1.4fr 1fr;
+              gap: 18px;
+              align-items: center;
+            "
+          >
+            <div>
+              <h2>Courses & Cohorts</h2>
+              <p class="lead">
+                Deep dives into modern web dev, system design and
+                production-grade frontend.
+              </p>
+              <div class="hero-cta">
+                <a href="#" class="btn focus-ring">Explore Courses</a>
+                <a href="#" class="btn secondary focus-ring">Get Notified</a>
+              </div>
+            </div>
+            <img
+              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop"
+              alt="Course preview"
+              style="border-radius: 14px; border: 1px solid var(--border)"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="guestbook" class="section">
+        <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 18px">
+          <div class="card pad">
+            <h2>Guest Book</h2>
+            <p class="lead">Drop a note for future visitors.</p>
+            <form
+              id="guestForm"
+              class="grid"
+              style="grid-template-columns: 1fr; gap: 12px; margin-top: 10px"
+            >
+              <input
+                class="card pad focus-ring"
+                style="
+                  padding: 12px;
+                  background: #0a1222;
+                  border: 1px solid var(--border);
+                  border-radius: 12px;
+                  color: var(--text);
+                "
+                placeholder="Your name"
+              />
+              <textarea
+                class="card pad focus-ring"
+                style="
+                  padding: 12px;
+                  background: #0a1222;
+                  border: 1px solid var(--border);
+                  border-radius: 12px;
+                  color: var(--text);
+                  min-height: 110px;
+                "
+                placeholder="Your message"
+              ></textarea>
+              <button type="submit" class="btn">Sign Guest Book</button>
+            </form>
+            <div id="guestList" class="list" style="margin-top: 14px"></div>
+          </div>
+          <div class="card pad">
+            <h2>Quick Links</h2>
+            <div class="list">
+              <a href="#videos"
+                ><h4>Latest YouTube</h4>
+                <p>New videos every week.</p></a
+              >
+              <a href="#courses"
+                ><h4>Courses</h4>
+                <p>In-depth, project-based learning.</p></a
+              >
+              <a href="#gears"
+                ><h4>Setup & Gear</h4>
+                <p>What I use daily.</p></a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="row">
+          <a class="brand" href="#top"
+            ><img
+              src="https://piyushgarg.dev/images/avatar.png"
+              alt="Avatar"
+            /><strong>Piyush Garg</strong></a
+          >
+        </div>
+        <div class="row" style="margin-top: 10px">
+          <nav class="links">
+            <a href="#home">Home</a>
+            <a href="#videos">Videos</a>
+            <a href="#courses">Courses</a>
+            <a href="#gears">Gears</a>
+            <a href="#guestbook">Guest Book</a>
+          </nav>
+        </div>
+        <div class="row muted" style="margin-top: 8px">
+          © <span id="y"></span> Piyush Garg. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <div class="dialog" id="menuDialog" aria-hidden="true">
+      <div class="sheet" role="dialog" aria-modal="true" aria-label="Menu">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <strong>Menu</strong>
+          <button class="icon" id="closeMenu" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3 10.6 10.6 16.9 4.3z"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="links" style="margin-top: 12px">
+          <a href="#home" class="card pad">Home</a>
+          <a href="#videos" class="card pad">Videos</a>
+          <a href="#courses" class="card pad">Courses</a>
+          <a href="#gears" class="card pad">Gears</a>
+          <a href="#guestbook" class="card pad">Guest Book</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const y = document.getElementById("y");
+      y.textContent = new Date().getFullYear();
+      const d = document.getElementById("menuDialog"),
+        openBtn = document.getElementById("openMenu"),
+        closeBtn = document.getElementById("closeMenu");
+      openBtn.addEventListener("click", () => {
+        d.classList.add("open");
+        d.setAttribute("aria-hidden", "false");
+      });
+      closeBtn.addEventListener("click", () => {
+        d.classList.remove("open");
+        d.setAttribute("aria-hidden", "true");
+      });
+      d.addEventListener("click", (e) => {
+        if (e.target === d) {
+          d.classList.remove("open");
+          d.setAttribute("aria-hidden", "true");
+        }
+      });
+
+      const guestForm = document.getElementById("guestForm");
+      const guestList = document.getElementById("guestList");
+      const storeKey = "pg_guestbook_v1";
+      const load = () => JSON.parse(localStorage.getItem(storeKey) || "[]");
+      const save = (x) => localStorage.setItem(storeKey, JSON.stringify(x));
+      const draw = () => {
+        guestList.innerHTML = "";
+        load().forEach((item) => {
+          const el = document.createElement("div");
+          el.className = "card pad";
+          el.style.background = "#0a1222";
+          el.innerHTML =
+            "<strong>" +
+            item.name +
+            '</strong><div class="muted" style="font-size:12px">' +
+            new Date(item.time).toLocaleString() +
+            '</div><p style="margin-top:6px">' +
+            item.msg +
+            "</p>";
+          guestList.appendChild(el);
+        });
+      };
+      guestForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const [nameEl, msgEl] = guestForm.querySelectorAll("input,textarea");
+        const name = nameEl.value.trim();
+        const msg = msgEl.value.trim();
+        if (!name || !msg) return;
+        const data = load();
+        data.unshift({ name, msg, time: Date.now() });
+        save(data);
+        nameEl.value = "";
+        msgEl.value = "";
+        draw();
+      });
+      draw();
+
+      const blueprintVideos = [
+        {
+          t: "Microservices vs Monolithic Architecture - Drive with me",
+          d: "10 Aug 2025",
+          id: "wVeUtLREe1Y",
+          p: "Hey everyone, In this video, we are going to talk about Microservice and Monolithic Architecture in System design. Quick Links .",
+        },
+        {
+          t: "Consistent Hashing - System Design",
+          d: "09 Aug 2025",
+          id: "IC5Y1EE-aj4",
+          p: "Hey everyone, In this video, we are going to discuss and understand the concept of Consistent Hashing in System design and .",
+        },
+        {
+          t: "System Design",
+          d: "09 Aug 2025",
+          id: "lFeYU31TnQ8",
+          p: "Welcome to the ultimate System Design Playlist, where we discuss and learn all the important concepts and components of .",
+        },
+      ];
+
+      (function syncFromBlueprint() {
+        const grid = document.getElementById("videoGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        blueprintVideos.forEach((v) => {
+          const a = document.createElement("a");
+          a.className = "video";
+          a.href = "https://www.youtube.com/watch?v=" + v.id;
+          a.target = "_blank";
+          a.innerHTML =
+            '<img alt="' +
+            v.t.replace(/"/g, "&quot;") +
+            '" src="https://i.ytimg.com/vi/' +
+            v.id +
+            '/hqdefault.jpg"/><div class="meta"><h3>' +
+            v.t +
+            "</h3><small>" +
+            v.d +
+            '</small><p class="muted">' +
+            v.p +
+            "</p></div>";
+          grid.appendChild(a);
+        });
+      })();
+    </script>
+  </body>
+</html>

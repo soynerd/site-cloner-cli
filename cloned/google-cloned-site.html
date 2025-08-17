@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Google</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="icon"
+      href="//www.gstatic.com/images/branding/searchlogo/ico/favicon.ico"
+    />
+    <style>
+      body,
+      html {
+        height: 100%;
+        margin: 0;
+        font-family: arial, sans-serif;
+        color: #202124;
+      }
+      a {
+        text-decoration: none;
+        color: #1a0dab;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      header {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 6px 14px;
+        font-size: 13px;
+      }
+      header a {
+        margin: 0 8px;
+        color: #202124;
+      }
+      header .signin a {
+        padding: 8px 23px;
+        background: #0b57d0;
+        color: #fff;
+        border-radius: 4px;
+        font-weight: 500;
+      }
+      main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: calc(100% - 120px);
+        text-align: center;
+      }
+      main img {
+        width: 272px;
+        height: auto;
+        margin-bottom: 24px;
+      }
+      .searchbar {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 584px;
+        border: 1px solid #dfe1e5;
+        border-radius: 24px;
+        padding: 5px 14px;
+      }
+      .searchbar input {
+        flex: 1;
+        border: none;
+        outline: none;
+        font-size: 16px;
+      }
+      .buttons {
+        margin-top: 24px;
+      }
+      .buttons input {
+        margin: 5px;
+        padding: 0 16px;
+        height: 36px;
+        border: 1px solid #f8f9fa;
+        border-radius: 4px;
+        background: #f8f9fa;
+        color: #3c4043;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .buttons input:hover {
+        border: 1px solid #dadce0;
+        box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+      }
+      .lang {
+        margin-top: 24px;
+        font-size: 13px;
+      }
+      footer {
+        background: #f2f2f2;
+        font-size: 14px;
+        color: #70757a;
+      }
+      footer .row {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding: 15px 30px;
+      }
+      footer a {
+        margin: 0 8px;
+        color: #70757a;
+      }
+      @media (max-width: 700px) {
+        footer .row {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="https://about.google/">About</a>
+      <a href="https://store.google.com/">Store</a>
+      <a href="https://mail.google.com/">Gmail</a>
+      <a href="https://www.google.com/imghp">Images</a>
+      <a
+        href="https://www.google.co.in/intl/en/about/products"
+        aria-label="Google apps"
+        ><img
+          src="https://ssl.gstatic.com/gb/images/bar/al-icon.png"
+          alt=""
+          width="24"
+          height="24"
+      /></a>
+      <div class="signin">
+        <a href="https://accounts.google.com/ServiceLogin">Sign in</a>
+      </div>
+    </header>
+    <main>
+      <img
+        src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png"
+        alt="Google"
+      />
+      <form
+        action="https://www.google.com/search"
+        method="get"
+        class="searchbar"
+      >
+        <input type="text" name="q" aria-label="Search Google" />
+      </form>
+      <div class="buttons">
+        <input type="submit" value="Google Search" form="searchform" />
+        <input
+          type="submit"
+          value="I'm Feeling Lucky"
+          form="searchform"
+          name="btnI"
+        />
+      </div>
+      <div class="lang">
+        Google offered in: <a href="#">हिन्दी</a> <a href="#">বাংলা</a>
+        <a href="#">తెలుగు</a> <a href="#">मराठी</a> <a href="#">தமிழ்</a>
+        <a href="#">ગુજરાતી</a> <a href="#">ಕನ್ನಡ</a> <a href="#">മലയാളം</a>
+        <a href="#">ਪੰਜਾਬੀ</a>
+      </div>
+    </main>
+    <footer>
+      <div class="row"><div>India</div></div>
+      <div class="row">
+        <div>
+          <a href="#">Advertising</a>
+          <a href="#">Business</a>
+          <a href="#">How Search works</a>
+        </div>
+        <div>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Settings</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.querySelectorAll("form").forEach((f) => {
+        f.addEventListener("submit", (e) => {
+          e.preventDefault();
+          alert("Search submitted: " + f.q.value);
+        });
+      });
+    </script>
+  </body>
+</html>
